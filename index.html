@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaceOf.AI | The AI receptionist that answers every call</title>
+<meta name="description" content="FaceOf.AI builds AI receptionists that answer every call 24/7 in English and Spanish, qualify the caller, and book or route the job. A FirstPriority.AI company.">
+<meta property="og:title" content="FaceOf.AI | The AI receptionist that answers every call">
+<meta property="og:description" content="Never send a customer to voicemail again. Call Sarah, our live AI receptionist: (831) 661-9911.">
+<meta property="og:url" content="https://faceof.ai/">
+<meta name="theme-color" content="#080c10">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0d1117;
+    --border: #1e2d3d;
+    --text: #e2e8f0;
+    --muted: #7d93aa;
+    --accent: #9b7bff;
+    --accent-2: #00d4ff;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: 'DM Mono', monospace; }
+  h1, h2, h3 { font-family: 'Syne', sans-serif; line-height: 1.1; margin: 0; }
+
+  /* nav */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(8, 12, 16, .85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px; text-decoration: none; letter-spacing: -.01em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; }
+  .nav-links a:hover { color: var(--text); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 24px; border-radius: 10px;
+    font-family: 'DM Mono', monospace; font-weight: 500; font-size: 15px;
+    text-decoration: none; transition: transform .15s, box-shadow .15s, background .15s;
+  }
+  .btn-primary { background: var(--accent); color: #0b0716; }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 30px -10px var(--accent); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); }
+  .nav-links .btn { padding: 9px 16px; font-size: 13px; color: #0b0716; }
+
+  /* hero */
+  .hero { position: relative; padding: 110px 0 90px; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto auto; width: 720px; height: 720px;
+    background: radial-gradient(circle, rgba(155, 123, 255, .22), transparent 65%);
+    pointer-events: none;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center; position: relative; }
+  .eyebrow { color: var(--accent); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(40px, 6vw, 68px); font-weight: 800; margin: 18px 0 22px; letter-spacing: -.02em; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .lede { font-size: 19px; color: #b8c6d6; max-width: 560px; margin: 0 0 34px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  /* call card */
+  .call-card {
+    background: linear-gradient(180deg, #121826, var(--surface));
+    border: 1px solid var(--border); border-radius: 20px; padding: 30px;
+    box-shadow: 0 30px 80px -40px rgba(155, 123, 255, .5);
+  }
+  .call-top { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #c9b8ff, var(--accent) 55%, #4b2fb3);
+    display: grid; place-items: center; font-family: 'Syne'; font-weight: 800; font-size: 22px; color: #0b0716;
+    position: relative;
+  }
+  .avatar::after {
+    content: ""; position: absolute; inset: -6px; border-radius: 50%;
+    border: 2px solid var(--accent); opacity: .5; animation: ring 2s ease-out infinite;
+  }
+  @keyframes ring { from { transform: scale(.9); opacity: .6; } to { transform: scale(1.35); opacity: 0; } }
+  .call-name { font-family: 'Syne'; font-weight: 700; font-size: 20px; }
+  .live { font-size: 12px; color: #5ee0a0; }
+  .live::before { content: "●"; margin-right: 6px; }
+  .wave { display: flex; align-items: center; gap: 4px; height: 44px; margin: 6px 0 22px; }
+  .wave i {
+    flex: 1; background: var(--accent); border-radius: 3px; opacity: .85;
+    animation: bar 1.1s ease-in-out infinite;
+  }
+  @keyframes bar { 0%, 100% { height: 18%; } 50% { height: 100%; } }
+  .call-number { font-family: 'DM Mono', monospace; font-size: 26px; letter-spacing: .02em; margin: 0 0 6px; }
+  .call-note { color: var(--muted); font-size: 14px; margin: 0 0 22px; }
+  .call-card .btn { width: 100%; justify-content: center; }
+
+  /* sections */
+  section { padding: 90px 0; border-top: 1px solid var(--border); }
+  .section-head { max-width: 640px; margin-bottom: 48px; }
+  .section-head h2 { font-size: clamp(30px, 4vw, 44px); margin-top: 12px; }
+  .section-head p { color: var(--muted); font-size: 17px; margin: 16px 0 0; }
+
+  .stat-band { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+  .big-stat { font-family: 'Syne'; font-weight: 800; font-size: clamp(80px, 12vw, 140px); line-height: .9; color: var(--accent); }
+  .big-stat small { font-size: .4em; }
+  .stat-band p { font-size: 20px; margin: 0 0 10px; }
+  .source { color: var(--muted); font-size: 13px; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: rgba(155, 123, 255, .6); transform: translateY(-2px); }
+  .card .num { font-family: 'DM Mono'; color: var(--accent); font-size: 13px; }
+  .card h3 { font-size: 21px; margin: 14px 0 10px; }
+  .card p { color: var(--muted); margin: 0; font-size: 15px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
+  .step { padding: 28px 0 0; border-top: 2px solid var(--accent); }
+  .step h3 { font-size: 22px; margin-bottom: 10px; }
+  .step p { color: var(--muted); margin: 0; }
+
+  .final {
+    text-align: center; background:
+      radial-gradient(ellipse at 50% 0%, rgba(155, 123, 255, .18), transparent 60%);
+  }
+  .final h2 { font-size: clamp(32px, 5vw, 52px); max-width: 760px; margin: 0 auto 18px; }
+  .final p { color: var(--muted); font-size: 18px; margin: 0 0 34px; }
+  .final .cta-row { justify-content: center; }
+
+  footer { border-top: 1px solid var(--border); padding: 36px 0; color: var(--muted); font-size: 14px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center; }
+  .foot a { color: var(--muted); text-decoration: none; }
+  .foot a:hover { color: var(--text); }
+  .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .parent strong { color: var(--accent-2); font-weight: 600; }
+
+  @media (max-width: 880px) {
+    .hero { padding: 70px 0 60px; }
+    .hero-grid, .stat-band { grid-template-columns: 1fr; }
+    .cards, .steps { grid-template-columns: 1fr; }
+    .nav-links a:not(.btn) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .avatar::after, .wave i { animation: none; }
+    .wave i { height: 60%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#">FaceOf<span>.AI</span></a>
+      <div class="nav-links">
+        <a href="#what">What she does</a>
+        <a href="#how">How it works</a>
+        <a href="tel:+18316619911">Call Sarah</a>
+        <a class="btn btn-primary" href="https://firstpriority.ai/booking.html">Book a demo</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow mono">AI receptionists · 24/7 · English &amp; Spanish</div>
+        <h1>The face of your business, <em>answering every call.</em></h1>
+        <p class="lede">FaceOf.AI gives your business an AI receptionist that picks up on the first ring, qualifies the caller, and books or routes the job, so no customer ever lands in voicemail.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="tel:+18316619911">Call Sarah now</a>
+          <a class="btn btn-ghost" href="https://firstpriority.ai/booking.html">Book a demo →</a>
+        </div>
+      </div>
+
+      <aside class="call-card" aria-label="Live demo line">
+        <div class="call-top">
+          <div class="avatar" aria-hidden="true">S</div>
+          <div>
+            <div class="call-name">Sarah</div>
+            <div class="live mono">Live AI receptionist</div>
+          </div>
+        </div>
+        <div class="wave" aria-hidden="true">
+          <i style="animation-delay:-.1s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.8s"></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-.9s"></i><i style="animation-delay:-.4s"></i><i style="animation-delay:-.7s"></i><i style="animation-delay:-.15s"></i><i style="animation-delay:-.55s"></i><i style="animation-delay:-.35s"></i><i style="animation-delay:-.85s"></i><i style="animation-delay:-.25s"></i><i style="animation-delay:-.65s"></i><i style="animation-delay:-.45s"></i>
+        </div>
+        <p class="call-number">(831) 661-9911</p>
+        <p class="call-note">This isn't a mockup. Call now and Sarah will answer, any time of day.</p>
+        <a class="btn btn-primary" href="tel:+18316619911">Hear her answer</a>
+      </aside>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap stat-band">
+      <div class="big-stat">6<small>/10</small></div>
+      <div>
+        <p>Calls to small businesses that never reach a real person: they go to voicemail or ring out.</p>
+        <div class="source">Source: 411 Locals study (January 2016), which tracked calls to 85 small businesses across 58 industries over 30 days.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow mono">What she does</div>
+        <h2>A receptionist who never takes a day off.</h2>
+        <p>Every caller gets a friendly, consistent answer, whether it's 2&nbsp;p.m. on a Tuesday or 2&nbsp;a.m. on a holiday.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>Answers every call</h3>
+          <p>First ring, 24/7. No hold music, no voicemail, no missed leads after hours.</p>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>Speaks their language</h3>
+          <p>Bilingual in English and Spanish, so every caller is understood.</p>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3>Qualifies the caller</h3>
+          <p>Asks the right questions for your business and captures the details you need.</p>
+        </div>
+        <div class="card">
+          <div class="num">04</div>
+          <h3>Books the job</h3>
+          <p>Turns a ringing phone into a scheduled appointment instead of a callback list.</p>
+        </div>
+        <div class="card">
+          <div class="num">05</div>
+          <h3>Routes &amp; dispatches</h3>
+          <p>Sends urgent calls to the right person or crew in real time.</p>
+        </div>
+        <div class="card">
+          <div class="num">06</div>
+          <h3>Sounds like you</h3>
+          <p>Trained on your services, hours and policies, so she represents your business the way you would.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow mono">How it works</div>
+        <h2>Live in three steps.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>1. Talk to us</h3>
+          <p>Book a short call. We learn how your phones work today and where callers fall through.</p>
+        </div>
+        <div class="step">
+          <h3>2. We build her</h3>
+          <p>We set up your receptionist with your services, questions and booking rules, and you test her yourself.</p>
+        </div>
+        <div class="step">
+          <h3>3. She picks up</h3>
+          <p>Your receptionist goes live on your line and starts answering every call.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Stop sending customers to voicemail.</h2>
+      <p>Hear Sarah for yourself, then let's build yours.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://firstpriority.ai/booking.html">Book a demo</a>
+        <a class="btn btn-ghost" href="tel:+18316619911">Call (831) 661-9911</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="parent">© 2026 FaceOf.AI · A <a href="https://firstpriority.ai/"><strong>FirstPriority.AI</strong></a> company</div>
+    <div class="foot-links">
+      <a href="mailto:fprioai@gmail.com">fprioai@gmail.com</a>
+      <a href="https://firstpriority.ai/privacy.html">Privacy</a>
+      <a href="https://firstpriority.ai/terms.html">Terms</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
